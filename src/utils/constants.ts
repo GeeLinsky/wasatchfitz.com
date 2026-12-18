@@ -1,26 +1,47 @@
+import saltLakeCityMountains from "@/assets/images/salt-lake-city-mountains.webp"
+import wasatchBannerLogo from "@/assets/images/wasatch-banner-logo.webp"
+import footMeasurement from "@/assets/images/foot-measurement.webp"
+import mandyBoot from "@/assets/images/mandy-boot.webp"
+import bootFittingProcess from "@/assets/images/boot-fitting-process.webp"
+import snowman from "@/assets/images/snowman.webp"
+import snowmanBlack from "@/assets/images/snowman-black.webp"
+import sun1 from "@/assets/images/sun-1.webp"
+import sun2 from "@/assets/images/sun-2.webp"
+import snowcloudOrangeDark from "@/assets/images/snowcloud-orange-dark.webp"
+import snowcloudOrangeLight from "@/assets/images/snowcloud-orange-light.webp"
+import mountains1 from "@/assets/images/mountains-1.webp"
+import mountains2 from "@/assets/images/mountains-2.webp"
+import mountains7 from "@/assets/images/mountains-7.webp"
+import mountains8 from "@/assets/images/mountains-8.webp"
+import mountains9 from "@/assets/images/mountains-9.webp"
+import footbed from "@/assets/images/footbed.webp"
+import footpad from "@/assets/images/footpad.webp"
+import intuition from "@/assets/images/boot-liner.webp"
+import zipfit from "@/assets/images/zipfit.webp"
+import boosterStrap from "@/assets/images/booster-strap.webp"
+
 export const IMAGE_URLS = {
-  SALT_LAKE_CITY_MOUNTAINS: "https://glacier.wasatchfitz.com/images/salt-lake-city-mountains.jpeg",
-  WASATCH_BANNER_LOGO: "https://glacier.wasatchfitz.com/images/wasatch-banner-logo.png",
-  FOOT_MEASUREMENT: "https://glacier.wasatchfitz.com/images/foot-measurement.jpg",
-  MANDY_BOOT: "https://glacier.wasatchfitz.com/images/mandy-boot.jpeg",
-  BOOT_FITTING_PROCESS: "https://glacier.wasatchfitz.com/images/boot-fitting-process.jpg",
-  SNOWMAN: "https://glacier.wasatchfitz.com/images/snowman.png",
-  SNOWMAN_BLACK: "https://glacier.wasatchfitz.com/images/snowman-black.png",
-  SNOWMAN_BLACK_BG: "https://glacier.wasatchfitz.com/images/snowman-black-background.png",
-  SUN_1: "https://glacier.wasatchfitz.com/images/sun-1.jpeg",
-  SUN_2: "https://glacier.wasatchfitz.com/images/sun-2.jpeg",
-  SNOWCLOUD_ORANGE_DARK: "https://glacier.wasatchfitz.com/images/snowcloud-orange-dark.png",
-  SNOWCLOUD_ORANGE_LIGHT: "https://glacier.wasatchfitz.com/images/snowcloud-orange-light.png",
-  MOUNTAINS_1: "https://glacier.wasatchfitz.com/images/mountains-1.jpg",
-  MOUNTAINS_2: "https://glacier.wasatchfitz.com/images/mountains-2.jpg",
-  MOUNTAINS_7: "https://glacier.wasatchfitz.com/images/mountains-7.jpg",
-  MOUNTAINS_8: "https://glacier.wasatchfitz.com/images/mountains-8.jpg",
-  MOUNTAINS_9: "https://glacier.wasatchfitz.com/images/mountains-9.jpg",
-  FOOTBED: "https://glacier.wasatchfitz.com/images/footbed.webp",
-  FOOTPAD: "https://glacier.wasatchfitz.com/images/footpad.webp",
-  INTUITION: "https://glacier.wasatchfitz.com/images/boot-liner.jpg",
-  ZIPFIT: "https://glacier.wasatchfitz.com/images/zipfit.jpg",
-  BOOSTER_STRAP: "https://glacier.wasatchfitz.com/images/booster-strap.jpg",
+  SALT_LAKE_CITY_MOUNTAINS: saltLakeCityMountains,
+  WASATCH_BANNER_LOGO: wasatchBannerLogo,
+  FOOT_MEASUREMENT: footMeasurement,
+  MANDY_BOOT: mandyBoot,
+  BOOT_FITTING_PROCESS: bootFittingProcess,
+  SNOWMAN: snowman,
+  SNOWMAN_BLACK: snowmanBlack,
+  SUN_1: sun1,
+  SUN_2: sun2,
+  SNOWCLOUD_ORANGE_DARK: snowcloudOrangeDark,
+  SNOWCLOUD_ORANGE_LIGHT: snowcloudOrangeLight,
+  MOUNTAINS_1: mountains1,
+  MOUNTAINS_2: mountains2,
+  MOUNTAINS_7: mountains7,
+  MOUNTAINS_8: mountains8,
+  MOUNTAINS_9: mountains9,
+  FOOTBED: footbed,
+  FOOTPAD: footpad,
+  INTUITION: intuition,
+  ZIPFIT: zipfit,
+  BOOSTER_STRAP: boosterStrap,
 }
 
 export const LINKS = {

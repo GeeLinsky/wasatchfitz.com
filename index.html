@@ -2,13 +2,24 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎿</text></svg>"
-    />
+    <!-- Neutral dark tile first for non-browser consumers (Slack etc.) that can't use the light/dark pair -->
+    <link rel="icon" type="image/png" href="/snowman-tile.png" />
+    <!-- Favicon follows the browser/OS theme: the "dark" icon is for dark tabs, "light" for light tabs -->
+    <link rel="icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Wasatch Custom Fitz</title>
+    <meta name="description" content="Expert ski boot fitting in Salt Lake City. Personalized, precision-driven bootfitting rooted in patience, inclusivity, and deep listening." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wasatch Custom Fitz" />
+    <meta property="og:title" content="Wasatch Custom Fitz" />
+    <meta property="og:description" content="Expert ski boot fitting in Salt Lake City." />
+    <meta property="og:url" content="https://wasatchfitz.com/" />
+    <meta property="og:image" content="https://wasatchfitz.com/og-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Wasatch Custom Fitz boot fitting logo: a white snowman above the name on a blue background" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>

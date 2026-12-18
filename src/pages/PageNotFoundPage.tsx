@@ -1,13 +1,18 @@
 import { Button } from "@/components/ui/button"
-import { Mountain, Home } from "lucide-react"
+import SnowmanLogo from "@/components/snowman/SnowmanLogo"
+import ThemeToggle from "@/components/theme/ThemeToggle"
+import { Home } from "lucide-react"
 import { Link } from "react-router-dom"
 
 const PageNotFoundPage = () => {
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+    <div className="relative min-h-screen bg-background flex items-center justify-center px-4">
+      <div className="absolute top-4 right-4">
+        <ThemeToggle />
+      </div>
       <div className="max-w-md mx-auto text-center">
         <div className="flex justify-center mb-6">
-          <Mountain className="h-16 w-16" style={{ color: "var(--dark-blue)" }} />
+          <SnowmanLogo className="h-16 w-16" />
         </div>
 
         <h1 className="text-6xl font-bold text-foreground mb-4">404</h1>
