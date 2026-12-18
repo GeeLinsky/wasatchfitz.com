@@ -22,6 +22,12 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <script>
+      // Apply the saved theme before first paint to avoid a light flash in dark mode. Defaults to light.
+      ;(function () {
+        if (localStorage.getItem("color") === "dark") document.documentElement.classList.add("dark")
+      })()
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

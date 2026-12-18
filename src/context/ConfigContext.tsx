@@ -1,4 +1,4 @@
-import { useState, useContext, createContext } from "react"
+import { useState, useContext, createContext, useCallback } from "react"
 import type { Dispatch, SetStateAction } from "react"
 
 interface ConfigContextType {
@@ -16,15 +16,23 @@ export const useConfigContext = () => {
   return context
 }
 
+const getInitialIsDark = () => {
+  if (typeof window === "undefined") return false
+  // No saved choice: default to light
+  return localStorage.getItem("color") === "dark"
+}
+
 export const ConfigProvider = ({ children }: { children: React.ReactNode }) => {
-  const [isDark, setIsDark] = useState(() => {
-    if (typeof window !== "undefined") {
-      const stored = localStorage.getItem("color")
-      if (stored) return stored === "dark"
-      return false // Default to light mode
-    }
-    return false // Default to light mode
-  })
+  const [isDark, setIsDarkState] = useState(getInitialIsDark)
+
+  // Only an explicit choice is saved
+  const setIsDark: Dispatch<SetStateAction<boolean>> = useCallback((value) => {
+    setIsDarkState((prev) => {
+      const next = typeof value === "function" ? value(prev) : value
+      localStorage.setItem("color", next ? "dark" : "light")
+      return next
+    })
+  }, [])
 
   return (
     <ConfigContext.Provider

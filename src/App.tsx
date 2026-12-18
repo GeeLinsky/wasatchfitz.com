@@ -28,13 +28,7 @@ const App = () => {
   useEffect(() => {
     const root = window.document.documentElement
 
-    if (isDark) {
-      root.classList.add("dark")
-      localStorage.setItem("color", "dark")
-    } else {
-      root.classList.remove("dark")
-      localStorage.setItem("color", "light")
-    }
+    root.classList.toggle("dark", isDark)
   }, [isDark])
 
   return (
