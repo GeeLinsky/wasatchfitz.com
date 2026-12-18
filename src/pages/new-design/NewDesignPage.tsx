@@ -332,10 +332,7 @@ export default function NewDesignPage() {
   return (
     <MotionConfig reducedMotion="user">
       <LazyMotion features={domAnimation} strict>
-        <div
-          className="page-focus bg-background font-sans text-foreground"
-          onClickCapture={trackClick}
-        >
+        <div className="page-focus bg-background font-sans text-foreground" onClickCapture={trackClick}>
           {/* Header */}
           <header
             className={`sticky top-0 z-50 border-b transition-colors duration-300 ${
@@ -425,12 +422,12 @@ export default function NewDesignPage() {
             </section>
 
             {/* Booking and communication notice, near the top like on the current home page */}
-            <section className="mx-auto max-w-4xl px-6 pt-20">
+            <section className="mx-auto max-w-4xl px-6 pt-12 md:pt-16">
               <Notice onOpenAfterHours={() => ah.setOpen(true)} />
             </section>
 
             {/* Mission */}
-            <section className="mx-auto max-w-5xl px-6 py-28 md:py-36">
+            <section className="mx-auto max-w-5xl px-6 py-16 md:py-24">
               <Eyebrow>Our Mission</Eyebrow>
               <p className="text-2xl font-semibold leading-snug tracking-tight md:text-4xl md:leading-snug">
                 {MISSION}
@@ -438,7 +435,10 @@ export default function NewDesignPage() {
             </section>
 
             {/* How it works */}
-            <section id="how" className="mx-auto grid max-w-6xl gap-14 px-6 py-24 md:py-32 lg:grid-cols-[1fr_1.2fr]">
+            <section
+              id="how"
+              className="mx-auto grid max-w-6xl gap-14 px-6 pt-8 pb-16 md:pt-16 md:pb-24 lg:grid-cols-[1fr_1.2fr]"
+            >
               <div className="lg:sticky lg:top-[84px] lg:self-start">
                 <h2 className="text-4xl font-black tracking-tight md:text-6xl">How It Works</h2>
                 <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{HOW_INTRO}</p>
@@ -465,7 +465,7 @@ export default function NewDesignPage() {
             </section>
 
             {/* Services */}
-            <section id="services" className="border-y border-border bg-card px-6 py-24 md:py-32">
+            <section id="services" className="border-y border-border bg-card px-6 py-16 md:py-24">
               <div className="mx-auto max-w-6xl">
                 <h2 className="text-4xl font-black tracking-tight md:text-6xl">Services &amp; Pricing</h2>
                 <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -515,7 +515,7 @@ export default function NewDesignPage() {
                 className="absolute inset-0 h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-black/65" />
-              <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
+              <div className="relative mx-auto max-w-6xl px-6 py-16 md:py-24">
                 <h2 className="text-center text-4xl font-black tracking-tight md:text-6xl">{PRODUCTS.title}</h2>
                 <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                   {PRODUCTS.items.map((p, i) => (
@@ -547,7 +547,7 @@ export default function NewDesignPage() {
             </section>
 
             {/* Process */}
-            <section id="process" className="bg-card px-6 py-24 md:py-28">
+            <section id="process" className="bg-card px-6 py-16 md:py-24">
               <div className="mx-auto max-w-6xl">
                 <h2 className="max-w-2xl text-4xl font-black tracking-tight md:text-6xl">{PROCESS.title}</h2>
                 <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -581,13 +581,13 @@ export default function NewDesignPage() {
             </section>
 
             {/* Why + About */}
-            <section className="bg-[var(--dark-blue)] px-6 py-24 text-white md:py-32">
+            <section className="bg-[var(--dark-blue)] px-6 py-16 text-white md:py-24">
               <div className="mx-auto max-w-4xl">
                 <Eyebrow light>{WHY.title}</Eyebrow>
                 <p className="font-serif text-2xl italic leading-relaxed md:text-3xl md:leading-relaxed">{WHY.quote}</p>
               </div>
             </section>
-            <section className="px-6 py-24 md:py-32">
+            <section className="px-6 py-16 md:py-24">
               <div className="mx-auto max-w-4xl text-center">
                 <h2 className="text-4xl font-black tracking-tight text-primary md:text-6xl">{ABOUT.title}</h2>
                 <p className="mt-8 text-xl leading-relaxed text-muted-foreground md:text-2xl md:leading-relaxed">
@@ -611,7 +611,7 @@ export default function NewDesignPage() {
             </section>
 
             {/* Reviews */}
-            <section id="reviews" className="bg-card px-6 py-24 md:py-32">
+            <section id="reviews" className="bg-card px-6 py-16 md:py-24">
               <div className="mx-auto max-w-6xl">
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <h2 className="text-4xl font-black tracking-tight md:text-6xl">{REVIEWS.title}</h2>
@@ -625,7 +625,7 @@ export default function NewDesignPage() {
             </section>
 
             {/* Visit */}
-            <section id="visit" className="border-t border-border px-6 py-24 md:py-32">
+            <section id="visit" className="border-t border-border px-6 py-16 md:py-24">
               <div className="mx-auto max-w-6xl">
                 <h2 className="text-4xl font-black tracking-tight md:text-6xl">Visit Our Shop</h2>
                 <div className="mt-14 grid items-start gap-8 lg:grid-cols-2">
@@ -669,7 +669,10 @@ export default function NewDesignPage() {
                       <h3 className="flex items-center gap-2 text-lg font-bold">
                         <Mail className="h-5 w-5 text-primary" /> Contact
                       </h3>
-                      <a href={`mailto:${BUSINESS.email}`} className="mt-3 block font-medium text-primary [overflow-wrap:anywhere]">
+                      <a
+                        href={`mailto:${BUSINESS.email}`}
+                        className="mt-3 block font-medium text-primary [overflow-wrap:anywhere]"
+                      >
                         {BUSINESS.email}
                       </a>
                       <p className="mb-3 text-muted-foreground">Email for questions, or concerns</p>
@@ -697,7 +700,7 @@ export default function NewDesignPage() {
             </section>
 
             {/* Final call to action */}
-            <section className="bg-primary px-6 py-20 text-center text-primary-foreground">
+            <section className="bg-primary px-6 py-14 text-center text-primary-foreground md:py-20">
               <h2 className="text-4xl font-black tracking-tight md:text-5xl">Book Your Appointment Online</h2>
               <a
                 href={BUSINESS.bookHref}
