@@ -715,13 +715,15 @@ export default function NewDesignPage() {
               <div className="mt-8 flex flex-col items-center gap-3 text-sm text-primary-foreground/90">
                 <button
                   type="button"
-                  className="flex cursor-pointer items-center gap-1 hover:underline"
+                  className="cursor-pointer text-center hover:underline"
                   onClick={() => ah.setOpen(true)}
                 >
-                  <Info className="h-3.5 w-3.5" /> View After-Hours Appointments &amp; Waitlist Information
+                  <Info className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
+                  View After-Hours Appointments &amp; Waitlist Information
                 </button>
-                <PolicyDialog className="flex items-center gap-1 hover:underline">
-                  <Info className="h-3.5 w-3.5" /> View Appointment, Cancellation &amp; Refund Policy
+                <PolicyDialog className="cursor-pointer text-center hover:underline">
+                  <Info className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
+                  View Appointment, Cancellation &amp; Refund Policy
                 </PolicyDialog>
               </div>
             </section>
