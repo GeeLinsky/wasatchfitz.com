@@ -7,9 +7,14 @@
     <!-- Favicon follows the browser/OS theme: the "dark" icon is for dark tabs, "light" for light tabs -->
     <link rel="icon" type="image/png" href="/favicon-light.png" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/png" href="/favicon-dark.png" media="(prefers-color-scheme: dark)" />
+    <!-- iPhone home-screen icon. /favicon.ico also exists in public/ as a fallback for tools that ask for it directly. -->
+    <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Wasatch Custom Fitz</title>
-    <meta name="description" content="Expert ski boot fitting in Salt Lake City. Personalized, precision-driven bootfitting rooted in patience, inclusivity, and deep listening." />
+    <meta
+      name="description"
+      content="Expert ski boot fitting in Salt Lake City. Personalized, precision-driven bootfitting rooted in patience, inclusivity, and deep listening."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wasatch Custom Fitz" />
     <meta property="og:title" content="Wasatch Custom Fitz" />
@@ -18,8 +23,44 @@
     <meta property="og:image" content="https://wasatchfitz.com/og-preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Wasatch Custom Fitz boot fitting logo: a white snowman above the name on a blue background" />
+    <meta
+      property="og:image:alt"
+      content="Wasatch Custom Fitz boot fitting logo: a white snowman above the name on a blue background"
+    />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://wasatchfitz.com/" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://wasatchfitz.com/#business",
+        "name": "Wasatch Custom Fitz",
+        "description": "Expert ski boot fitting in Salt Lake City. Personalized, precision-driven bootfitting rooted in patience, inclusivity, and deep listening.",
+        "url": "https://wasatchfitz.com/",
+        "image": "https://wasatchfitz.com/og-preview.jpg",
+        "telephone": "+1-801-683-9425",
+        "email": "mandy@wasatchfitz.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "357 E 3300 S #9",
+          "addressLocality": "South Salt Lake",
+          "addressRegion": "UT",
+          "postalCode": "84115",
+          "addressCountry": "US"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 40.700114,
+          "longitude": -111.880559
+        },
+        "areaServed": "Salt Lake City, UT",
+        "potentialAction": {
+          "@type": "ReserveAction",
+          "name": "Book a boot fitting",
+          "target": "https://wasatchfitzcalendar.as.me"
+        }
+      }
+    </script>
   </head>
   <body>
     <script>

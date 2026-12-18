@@ -12,3 +12,10 @@ export const logPageView = (path: string) => {
     ReactGA.send({ hitType: "pageview", page: path })
   }
 }
+
+// Records a click (for example a booking or phone link) in Google Analytics. Does nothing until an analytics ID is set.
+export const logEvent = (name: string, params: Record<string, string> = {}) => {
+  if (env.googleAnalyticsId) {
+    ReactGA.event(name, params)
+  }
+}

@@ -186,8 +186,9 @@ import {
 } from "@/components/ui/drawer"
 import { NativeSelect, NativeSelectOption, NativeSelectOptGroup } from "@/components/ui/native-select"
 import { toast } from "react-toastify"
+import type { SVGProps } from "react"
 
-function Users(props: any) {
+function Users(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}
@@ -209,7 +210,7 @@ function Users(props: any) {
   )
 }
 
-function UserPlus(props: any) {
+function UserPlus(props: SVGProps<SVGSVGElement>) {
   return (
     <svg
       {...props}

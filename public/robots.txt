@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /new-design
+Disallow: /component-showcase
+
+Sitemap: https://wasatchfitz.com/sitemap.xml

@@ -15,15 +15,35 @@ export function Stars({ className = "h-4 w-4 fill-yellow-400 text-yellow-400" }:
   )
 }
 
-export function HoursList({ labelClass = "", timeClass = "" }: { labelClass?: string; timeClass?: string }) {
+export function HoursList({
+  labelClass = "",
+  timeClass = "",
+  highlightToday = false,
+}: {
+  labelClass?: string
+  timeClass?: string
+  highlightToday?: boolean
+}) {
+  const today = new Date().getDay() // HOURS starts on Sunday, matching getDay()
   return (
     <div className="space-y-2">
-      {HOURS.map(h => (
-        <div key={h.day} className="flex items-center gap-4">
-          <span className={`w-28 font-medium ${labelClass}`}>{h.day}:</span>
-          <span className={timeClass}>{h.time}</span>
-        </div>
-      ))}
+      {HOURS.map((h, i) => {
+        const isToday = highlightToday && i === today
+        return (
+          <div
+            key={h.day}
+            className={`flex items-center gap-2 rounded-lg px-2 py-1.5 sm:gap-4 sm:px-3 ${isToday ? "bg-primary/10 font-semibold" : ""}`}
+          >
+            <span className={`w-24 shrink-0 font-medium sm:w-28 ${labelClass}`}>{h.day}:</span>
+            <span className={`whitespace-nowrap ${timeClass}`}>{h.time}</span>
+            {isToday && (
+              <span className="ml-auto rounded-full bg-primary px-2 py-0.5 text-xs font-bold text-primary-foreground">
+                Today
+              </span>
+            )}
+          </div>
+        )
+      })}
     </div>
   )
 }
@@ -42,8 +62,8 @@ const t = {
 export function Notice({ onOpenAfterHours }: { onOpenAfterHours: () => void }) {
   return (
     <div className={`rounded-2xl border p-6 md:p-8 ${t.box}`}>
-      <h2 className={`flex items-center gap-2 text-xl font-bold ${t.title}`}>
-        <Info className="h-5 w-5" /> {NOTICE.title}
+      <h2 className={`flex items-start gap-2 text-xl font-bold ${t.title}`}>
+        <Info className="mt-0.5 h-5 w-5 shrink-0" /> {NOTICE.title}
       </h2>
       <p className={`mt-4 leading-relaxed ${t.text}`}>{NOTICE.intro}</p>
       <Accordion type="multiple" defaultValue={["communication"]} className="mt-4 w-full">

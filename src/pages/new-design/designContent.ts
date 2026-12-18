@@ -1,4 +1,8 @@
 import { IMAGE_URLS, LINKS, TELEPHONE } from "@/utils/constants"
+import heroSrc from "@/assets/images/mountains-2.webp?w=1280&format=webp"
+import heroSrcSet from "@/assets/images/mountains-2.webp?w=640;960;1280;1920&format=webp&as=srcset"
+import productsBgSrc from "@/assets/images/mountains-1.webp?w=1280&format=webp"
+import productsBgSrcSet from "@/assets/images/mountains-1.webp?w=640;960;1280;1920&format=webp&as=srcset"
 
 export const BUSINESS = {
   name: "Wasatch Custom Fitz",
@@ -15,6 +19,12 @@ export const BUSINESS = {
   appleMaps: LINKS.APPLE_MAPS,
   season: "October 1st - April 1st",
   credit: { text: "Website engineered by", name: "Garrett Polinsky", href: LINKS.GEE_LINSKY },
+}
+
+// The posted hours apply October 1st through April 1st (see BUSINESS.season). Months are 0-based: October is 9, April is 3.
+export function isWinterSeason(date: Date = new Date()) {
+  const month = date.getMonth()
+  return month >= 9 || month <= 2 || (month === 3 && date.getDate() === 1)
 }
 
 export const NOTICE = {
@@ -228,29 +238,8 @@ export const REVIEWS = {
 }
 
 export const PHOTOS = {
-  hero: IMAGE_URLS.MOUNTAINS_2,
-  productsBg: IMAGE_URLS.MOUNTAINS_1,
+  // Responsive versions so phones download a smaller photo
+  hero: { src: heroSrc, srcSet: heroSrcSet },
+  productsBg: { src: productsBgSrc, srcSet: productsBgSrcSet },
   banner: IMAGE_URLS.WASATCH_BANNER_LOGO,
 }
-
-export const DESIGNS = [
-  {
-    slug: "summit",
-    name: "Summit",
-    pitch:
-      "Bold and cinematic. Full-bleed mountain photography, big type, and a booking button that is always in reach.",
-    best: "Best for first impressions and drawing in skiers who browse on their phones.",
-  },
-  {
-    slug: "editorial",
-    name: "Editorial",
-    pitch: "Calm, minimal, magazine-style. Lots of white space, serif headlines, and the fitter's story up front.",
-    best: "Best for building trust and a premium, personal feel.",
-  },
-  {
-    slug: "bento",
-    name: "Trailhead",
-    pitch: "Everything at a glance. A modular grid of tiles for services, pricing, process, and visit info.",
-    best: "Best for returning customers who just want prices, hours, and the booking link.",
-  },
-]
