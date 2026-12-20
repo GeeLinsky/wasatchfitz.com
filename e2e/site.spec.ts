@@ -2,8 +2,7 @@ import { test, expect } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
 
 const PAGES = [
-  { path: "/", heading: /Wasatch Custom Fitz|Professional|Expert|Boot/i },
-  { path: "/new-design", heading: /Expert Ski Boot Fitting/i },
+  { path: "/", heading: /Expert Ski Boot Fitting/i },
   { path: "/calendar", heading: null },
 ]
 
@@ -24,13 +23,24 @@ for (const { path, heading } of PAGES) {
   })
 }
 
+test("the old preview address still works and lands on the home page", async ({ page }) => {
+  await page.goto("/new-design")
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.locator("h1").first()).toHaveText(/Expert Ski Boot Fitting/i)
+})
+
+test("the old preview address keeps its section link", async ({ page }) => {
+  await page.goto("/new-design#services")
+  await expect(page).toHaveURL(/\/#services$/)
+})
+
 test("unknown address shows the 404 page", async ({ page }) => {
   await page.goto("/nope")
   await expect(page.getByText("Page Not Found")).toBeVisible()
 })
 
 // The brand orange is intentionally kept as is, so the contrast rule is excluded
-for (const path of ["/", "/new-design"]) {
+for (const path of ["/"]) {
   test(`${path} has no accessibility violations (contrast excluded)`, async ({ page }) => {
     await page.goto(path)
     await page.waitForLoadState("networkidle")
@@ -42,7 +52,7 @@ for (const path of ["/", "/new-design"]) {
 }
 
 test("theme defaults to light and remembers a choice before first paint", async ({ page }) => {
-  await page.goto("/new-design")
+  await page.goto("/")
   await expect(page.locator("html")).not.toHaveClass(/dark/)
   await page.getByRole("button", { name: "Toggle theme" }).click()
   await expect(page.locator("html")).toHaveClass(/dark/)
@@ -53,7 +63,7 @@ test("theme defaults to light and remembers a choice before first paint", async 
 
 test("nav link scrolls the section heading just under the header", async ({ page, isMobile }) => {
   test.skip(isMobile, "the section links are desktop only")
-  await page.goto("/new-design")
+  await page.goto("/")
   await page.getByRole("link", { name: "Services", exact: true }).first().click()
   await page.waitForTimeout(1500)
   const top = await page.locator("#services h2").evaluate(el => Math.round(el.getBoundingClientRect().top))
@@ -63,18 +73,18 @@ test("nav link scrolls the section heading just under the header", async ({ page
 
 test("in season the hours show today and highlight it", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-12-17T12:00:00") }) // a Thursday
-  await page.goto("/new-design")
+  await page.goto("/")
   await expect(page.getByText("Today", { exact: true })).toBeVisible()
 })
 
 test("off season the hours do not claim today", async ({ page }) => {
   await page.clock.install({ time: new Date("2026-07-15T12:00:00") })
-  await page.goto("/new-design")
+  await page.goto("/")
   await expect(page.getByText("Today", { exact: true })).toHaveCount(0)
 })
 
 test("long reviews expand and tell screen readers", async ({ page }) => {
-  await page.goto("/new-design")
+  await page.goto("/")
   const button = page.getByRole("button", { name: /full review/i }).first()
   await expect(button).toHaveAttribute("aria-expanded", "false")
   await button.click()
@@ -91,7 +101,7 @@ test("favicon.ico and the iPhone icon are served as images", async ({ request })
 })
 
 test("the footer name takes you back to the top", async ({ page }) => {
-  await page.goto("/new-design")
+  await page.goto("/")
   await page.locator("footer").scrollIntoViewIfNeeded()
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000)
   await page
@@ -102,7 +112,7 @@ test("the footer name takes you back to the top", async ({ page }) => {
 })
 
 test("every booking link opens the calendar in a new tab", async ({ page }) => {
-  await page.goto("/new-design")
+  await page.goto("/")
   const links = page.locator('a[href*="wasatchfitzcalendar.as.me"]')
   await expect(links.first()).toBeAttached() // the page is lazy-loaded, so wait for it
   expect(await links.count()).toBeGreaterThanOrEqual(5)
@@ -113,7 +123,7 @@ test("every booking link opens the calendar in a new tab", async ({ page }) => {
 })
 
 test("map links open in a new tab and show their icons", async ({ page }) => {
-  await page.goto("/new-design")
+  await page.goto("/")
   for (const name of ["Open in Google Maps", "Open in Apple Maps"]) {
     const link = page.getByRole("link", { name })
     await expect(link).toHaveAttribute("target", "_blank")
@@ -123,7 +133,7 @@ test("map links open in a new tab and show their icons", async ({ page }) => {
 })
 
 test("the Garrett Polinsky credit link opens in a new tab", async ({ page }) => {
-  await page.goto("/new-design")
+  await page.goto("/")
   const link = page.locator("footer").getByRole("link", { name: "Garrett Polinsky" })
   await expect(link).toHaveAttribute("target", "_blank")
   await expect(link).toHaveAttribute("rel", /noopener/)
@@ -135,7 +145,7 @@ test.describe("location card", () => {
   test.skip(({ browserName }) => browserName !== "chromium", "clipboard permissions are Chromium only")
 
   test("copy address puts the full address on the clipboard", async ({ page }) => {
-    await page.goto("/new-design")
+    await page.goto("/")
     const button = page.getByRole("button", { name: "Copy address" })
     await button.scrollIntoViewIfNeeded()
     await button.click()
@@ -147,7 +157,7 @@ test.describe("location card", () => {
 
   test("the map buttons stand out from their card in dark mode", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("color", "dark"))
-    await page.goto("/new-design")
+    await page.goto("/")
     await expect(page.locator("html")).toHaveClass(/dark/)
     const link = page.getByRole("link", { name: "Open in Google Maps" })
     await link.scrollIntoViewIfNeeded()
@@ -163,7 +173,7 @@ test.describe("phone menu", () => {
   test.skip(({ isMobile }) => !isMobile, "the menu button only shows on phones and tablets")
 
   test("lists the sections and jumps to the one you pick", async ({ page }) => {
-    await page.goto("/new-design")
+    await page.goto("/")
     await page.getByRole("button", { name: "Open menu" }).click()
     const menu = page.getByRole("dialog")
     await expect(menu).toBeVisible()
@@ -181,14 +191,14 @@ test.describe("phone menu", () => {
   })
 
   test("the desktop section links are not shown", async ({ page }) => {
-    await page.goto("/new-design")
+    await page.goto("/")
     await expect(page.locator("header nav")).toBeHidden()
   })
 })
 
 test("keyboard focus shows a visible outline", async ({ page, isMobile, browserName }) => {
   test.skip(isMobile || browserName === "webkit", "needs a keyboard; Safari skips links when tabbing by default")
-  await page.goto("/new-design")
+  await page.goto("/")
   await expect(page.locator("h1")).toBeVisible()
   const seen: string[] = []
   for (let i = 0; i < 8; i++) {
@@ -212,7 +222,7 @@ test("keyboard focus shows a visible outline", async ({ page, isMobile, browserN
 })
 
 test("clickable actions are marked for analytics", async ({ page }) => {
-  await page.goto("/new-design")
+  await page.goto("/")
   await expect(page.locator("h1")).toBeVisible()
   expect(await page.locator('[data-track="book_click"]').count()).toBeGreaterThanOrEqual(5)
   expect(await page.locator('[data-track="phone_click"]').count()).toBeGreaterThanOrEqual(2)

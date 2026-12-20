@@ -10,6 +10,16 @@
     <!-- iPhone home-screen icon. /favicon.ico also exists in public/ as a fallback for tools that ask for it directly. -->
     <link rel="apple-touch-icon" href="/apple-touch-icon-180x180.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Start downloading the hero photo before the page code runs. The list matches PHOTOS.hero in src/pages/home/designContent.ts -->
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/hero/hero-1280.webp"
+      imagesrcset="/hero/hero-640.webp 640w, /hero/hero-960.webp 960w, /hero/hero-1280.webp 1280w, /hero/hero-1920.webp 1920w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <title>Wasatch Custom Fitz</title>
     <meta
       name="description"

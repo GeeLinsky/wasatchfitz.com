@@ -39,6 +39,7 @@ import {
   REVIEWS,
   SERVICES,
   STEPS,
+  STEPS_NOTE,
   WHY,
 } from "./designContent"
 import { AfterHoursDialog, HoursList, Notice, PolicyDialog, Stars } from "./designParts"
@@ -70,8 +71,10 @@ function ParallaxBg({
   photo,
   offset,
   range,
+  priority = false,
 }: {
   photo: { src: string; srcSet: string }
+  priority?: boolean
   offset: NonNullable<UseScrollOptions["offset"]>
   range: [string, string]
 }) {
@@ -86,6 +89,7 @@ function ParallaxBg({
         srcSet={photo.srcSet}
         sizes="100vw"
         alt=""
+        fetchPriority={priority ? "high" : undefined}
         style={{ y: reduce ? "0%" : y }}
         className="absolute inset-x-0 -top-[12%] h-[124%] w-full object-cover"
       />
@@ -164,7 +168,7 @@ function ReviewCard({ name, text, delay = 0 }: { name: string; text: string; del
           aria-expanded={open}
           aria-controls={quoteId}
           onClick={() => setOpen(o => !o)}
-          className="mt-3 cursor-pointer self-start text-sm font-semibold text-primary hover:underline"
+          className="mt-1 inline-flex min-h-11 cursor-pointer items-center self-start text-sm font-semibold text-primary hover:underline"
         >
           {open ? "Show less" : "Read the full review"}
         </button>
@@ -271,12 +275,12 @@ function MobileMenu() {
   )
 }
 
-export default function NewDesignPage() {
+export default function HomePage() {
   const ah = useAfterHours()
   const [scrolled, setScrolled] = useState(false)
   const inSeason = isWinterSeason()
 
-  // Opening the page at /new-design#services (or editing the hash) scrolls to that section. While the page is
+  // Opening the page at /#services (or editing the hash) scrolls to that section. While the page is
   // still settling (fonts, images, the browser's own jump to the anchor) the position is re-applied, until you
   // scroll or press a key yourself or about three seconds pass.
   useEffect(() => {
@@ -341,10 +345,10 @@ export default function NewDesignPage() {
                 : "border-transparent bg-transparent text-white"
             }`}
           >
-            <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+            <div className="mx-auto flex h-[60px] max-w-6xl items-center justify-between gap-2 px-4 min-[360px]:gap-4 sm:px-6">
               <a href="#top" onClick={e => goTo(e, "top")} className="flex min-w-0 items-center gap-2">
                 <SnowmanLogo alt="Snowman logo" className="h-9 w-9 shrink-0" />
-                <span className="truncate whitespace-nowrap text-xs font-semibold uppercase tracking-[0.15em] sm:text-sm sm:tracking-[0.25em]">
+                <span className="truncate whitespace-nowrap text-xs font-semibold uppercase tracking-[0.15em] max-[359px]:text-[10px] max-[359px]:tracking-[0.08em] sm:text-sm sm:tracking-[0.25em]">
                   {BUSINESS.name}
                 </span>
               </a>
@@ -366,7 +370,6 @@ export default function NewDesignPage() {
                 }`}
               >
                 <ThemeToggle />
-                <MobileMenu />
                 <a
                   href={BUSINESS.bookHref}
                   data-track="book_click"
@@ -377,6 +380,7 @@ export default function NewDesignPage() {
                 >
                   Book Appointment
                 </a>
+                <MobileMenu />
               </span>
             </div>
           </header>
@@ -384,7 +388,7 @@ export default function NewDesignPage() {
           <main id="main">
             {/* Hero */}
             <section id="top" className="relative -mt-[61px] flex min-h-[90vh] items-end text-white">
-              <ParallaxBg photo={PHOTOS.hero} offset={["start start", "end start"]} range={["0%", "5%"]} />
+              <ParallaxBg priority photo={PHOTOS.hero} offset={["start start", "end start"]} range={["0%", "5%"]} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/25" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/45 via-black/10 to-transparent" />
               <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/50 to-transparent" />
@@ -455,12 +459,19 @@ export default function NewDesignPage() {
               </div>
               <ol className="space-y-5">
                 {STEPS.map(s => (
-                  <li key={s.title} className="rounded-3xl border border-border bg-card p-7">
+                  <li key={s.title} className="rounded-3xl border border-border bg-card p-5 sm:p-7">
                     <h3 className="text-2xl font-bold">{s.title}</h3>
                     <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary">{s.tag}</p>
-                    <p className="mt-3 leading-relaxed text-muted-foreground">{s.body}</p>
+                    {s.body.map(para => (
+                      <p key={para} className="mt-3 leading-relaxed text-muted-foreground">
+                        {para}
+                      </p>
+                    ))}
                   </li>
                 ))}
+                <li className="rounded-3xl border border-primary/30 bg-primary/5 p-5 sm:p-7">
+                  <p className="leading-relaxed">{STEPS_NOTE}</p>
+                </li>
               </ol>
             </section>
 
@@ -479,6 +490,13 @@ export default function NewDesignPage() {
                       <p className="text-sm text-muted-foreground">{s.note}</p>
                       <div className="mt-5 text-4xl font-black tracking-tight text-primary">{s.price}</div>
                       {s.priceNote && <div className="text-sm text-muted-foreground">{s.priceNote}</div>}
+                      {s.body && (
+                        <div className="mt-5 space-y-3 border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
+                          {s.body.map(para => (
+                            <p key={para}>{para}</p>
+                          ))}
+                        </div>
+                      )}
                       {s.bullets.length > 0 && (
                         <ul className="mt-5 space-y-2.5 border-t border-border pt-5 text-sm text-muted-foreground">
                           {s.bullets.map(b => (
@@ -671,16 +689,16 @@ export default function NewDesignPage() {
                       </h3>
                       <a
                         href={`mailto:${BUSINESS.email}`}
-                        className="mt-3 block font-medium text-primary [overflow-wrap:anywhere]"
+                        className="mt-1 flex min-h-11 items-center font-medium text-primary [overflow-wrap:anywhere]"
                       >
                         {BUSINESS.email}
                       </a>
-                      <p className="mb-3 text-muted-foreground">Email for questions, or concerns</p>
+                      <p className="mb-3 text-muted-foreground">Email for questions or concerns</p>
                       <a
                         href={BUSINESS.phoneHref}
                         data-track="phone_click"
                         data-where="visit"
-                        className="block text-sm font-medium text-primary"
+                        className="flex min-h-11 items-center text-sm font-medium text-primary"
                       >
                         {BUSINESS.phoneDisplay}
                       </a>
@@ -715,13 +733,14 @@ export default function NewDesignPage() {
               <div className="mt-8 flex flex-col items-center gap-3 text-sm text-primary-foreground/90">
                 <button
                   type="button"
-                  className="cursor-pointer text-center hover:underline"
+                  data-track="open_after_hours"
+                  className="cursor-pointer py-3 text-center hover:underline"
                   onClick={() => ah.setOpen(true)}
                 >
                   <Info className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
                   View After-Hours Appointments &amp; Waitlist Information
                 </button>
-                <PolicyDialog className="cursor-pointer text-center hover:underline">
+                <PolicyDialog className="cursor-pointer py-3 text-center hover:underline">
                   <Info className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" aria-hidden="true" />
                   View Appointment, Cancellation &amp; Refund Policy
                 </PolicyDialog>
@@ -738,7 +757,7 @@ export default function NewDesignPage() {
                 className="flex min-w-0 items-center gap-2"
               >
                 <SnowmanLogo alt="" className="h-9 w-9 shrink-0" />
-                <span className="truncate whitespace-nowrap text-xs font-semibold uppercase tracking-[0.15em] sm:text-sm sm:tracking-[0.25em]">
+                <span className="truncate whitespace-nowrap text-xs font-semibold uppercase tracking-[0.15em] max-[359px]:text-[10px] max-[359px]:tracking-[0.08em] sm:text-sm sm:tracking-[0.25em]">
                   {BUSINESS.name}
                 </span>
               </a>
@@ -748,7 +767,7 @@ export default function NewDesignPage() {
                   href={BUSINESS.credit.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-primary underline underline-offset-4"
+                  className="inline-block py-3 text-primary underline underline-offset-4"
                 >
                   {BUSINESS.credit.name}
                 </a>

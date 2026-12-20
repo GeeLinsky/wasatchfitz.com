@@ -2,9 +2,19 @@ import { Button } from "@/components/ui/button"
 import SnowmanLogo from "@/components/snowman/SnowmanLogo"
 import ThemeToggle from "@/components/theme/ThemeToggle"
 import { Home } from "lucide-react"
+import { useEffect } from "react"
 import { Link } from "react-router-dom"
 
 const PageNotFoundPage = () => {
+  // Unknown addresses load this page with a normal 200 response, so tell search engines not to index them
+  useEffect(() => {
+    const meta = document.createElement("meta")
+    meta.name = "robots"
+    meta.content = "noindex"
+    document.head.appendChild(meta)
+    return () => meta.remove()
+  }, [])
+
   return (
     <div className="relative min-h-screen bg-background flex items-center justify-center px-4">
       <div className="absolute top-4 right-4">

@@ -1,7 +1,23 @@
 import { Info, Mail, MessageSquare, Phone, Star } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { BUSINESS, HOURS, NOTICE } from "./designContent"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import {
+  AFTER_HOURS_FEE,
+  BUSINESS,
+  CANCELLATION_FEE,
+  FEE_CHANGE_LABEL,
+  HOURS,
+  NOTICE,
+  PEAK_SEASON,
+  newFeesApply,
+} from "./designContent"
 
 const ICONS = { mail: Mail, message: MessageSquare, phone: Phone }
 
@@ -66,6 +82,7 @@ export function Notice({ onOpenAfterHours }: { onOpenAfterHours: () => void }) {
         <Info className="mt-0.5 h-5 w-5 shrink-0" /> {NOTICE.title}
       </h2>
       <p className={`mt-4 leading-relaxed ${t.text}`}>{NOTICE.intro}</p>
+      <p className={`mt-3 leading-relaxed font-medium ${t.text}`}>{NOTICE.introRules}</p>
       <Accordion type="multiple" defaultValue={["communication"]} className="mt-4 w-full">
         <AccordionItem value="communication" className={t.border}>
           <AccordionTrigger className={`cursor-pointer text-base font-semibold hover:no-underline ${t.trigger}`}>
@@ -109,6 +126,7 @@ export function Notice({ onOpenAfterHours }: { onOpenAfterHours: () => void }) {
               {NOTICE.availabilityBefore}
               <button
                 type="button"
+                data-track="open_after_hours"
                 className={`cursor-pointer font-medium underline ${t.link}`}
                 onClick={onOpenAfterHours}
               >
@@ -140,20 +158,31 @@ export function Notice({ onOpenAfterHours }: { onOpenAfterHours: () => void }) {
 }
 
 export function AfterHoursDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+  const newFees = newFeesApply()
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[80vh] max-w-2xl overflow-y-auto" onCloseAutoFocus={e => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle className="text-xl">After-Hours Appointments &amp; Waitlist</DialogTitle>
+          <DialogDescription className="sr-only">
+            After-hours appointment fees and how the waitlist works.
+          </DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-6">
           <div>
             <h4 className="mb-3 text-lg font-semibold">Need to Get in Quicker or Different Time?</h4>
             <p className="leading-relaxed text-muted-foreground">
-              I know schedules can be tricky, so I offer a limited number of after-hours appointments for an additional
-              $50 out-of-hours fee. If you need a time outside my posted hours, just reach out — I'll do my best to
-              accommodate when I can. These are available by request and based on availability, which is very limited.
+              I know schedules can be tricky, so I offer a limited number of after-hours appointments. These carry an
+              after-hours fee of ${newFees ? AFTER_HOURS_FEE.after : AFTER_HOURS_FEE.before}, in addition to the regular
+              cost of your appointment. If you need a time outside my posted hours, just reach out and I'll do my best
+              to accommodate when I can. These are available by request and based on availability, which is very
+              limited.
             </p>
+            {!newFees && (
+              <p className="mt-3 text-sm italic text-muted-foreground">
+                Starting {FEE_CHANGE_LABEL}, the after-hours fee will be ${AFTER_HOURS_FEE.after}.
+              </p>
+            )}
           </div>
           <div className="border-t pt-4">
             <h4 className="mb-3 text-lg font-semibold">Waitlist</h4>
@@ -162,21 +191,22 @@ export function AfterHoursDialog({ open, onOpenChange }: { open: boolean; onOpen
               due to an emergency. These spots come up quickly, are often short notice, and rare.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
-              For the waitlist to work smoothly, I'll need a little information from you ahead of time:
+              You can join the waitlist directly through the online booking link. There is no need to contact me
+              separately.
             </p>
-            <ul className="mb-4 ml-4 list-inside list-disc space-y-2 text-muted-foreground">
-              <li>Your last-minute availability (days/times you can come on short notice)</li>
-              <li>How long it takes you to get to the shop</li>
-              <li>What service or work you need (so I know whether the opening is long enough)</li>
-            </ul>
             <p className="mb-3 text-sm italic text-muted-foreground">
               Please note that if someone cancels in advance (within the allowed cancellation window), those spots
-              usually get booked immediately through the system before I even see them — so the waitlist mainly applies
+              usually get booked immediately through the system before I even see them, so the waitlist mainly applies
               to same-day or last-minute openings.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
-              If you'd like to be added to the waitlist, just reach out with the details above and I'll contact you if a
-              matching spot opens up.
+              <span className="font-semibold text-foreground">The booking link does not cancel appointments.</span> If
+              you take a spot from the waitlist, it is up to you to cancel any appointment you already had, so that time
+              can go to someone else.
+            </p>
+            <p className="mb-3 leading-relaxed text-muted-foreground">
+              Appointments taken from the waitlist are covered by the same cancellation and no-show policy as any other
+              appointment.
             </p>
             <p className="mb-2 text-sm italic text-muted-foreground">
               Please keep in mind that last-minute openings are limited and not guaranteed, but I'll reach out if
@@ -193,31 +223,60 @@ export function AfterHoursDialog({ open, onOpenChange }: { open: boolean; onOpen
 }
 
 export function PolicyDialog({ children, className }: { children: React.ReactNode; className?: string }) {
+  const newFees = newFeesApply()
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <button type="button" className={`cursor-pointer ${className ?? ""}`}>
+        <button type="button" data-track="open_policy" className={`cursor-pointer ${className ?? ""}`}>
           {children}
         </button>
       </DialogTrigger>
       <DialogContent className="max-h-[80vh] max-w-2xl overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-xl">Appointment, Cancellation &amp; Refund Policy</DialogTitle>
+          <DialogDescription className="sr-only">
+            Cancellation, no-show and refund rules, including the fees.
+          </DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-4">
           <p className="text-muted-foreground">
             We're grateful you've chosen us for your boot fitting. Because we work by appointment only and stay fully
             booked during the winter season, your time is reserved just for you.
           </p>
+          <div>
+            <p className="text-sm font-medium">Cancellations &amp; Reschedules</p>
+            <p className="text-sm text-muted-foreground">
+              We kindly ask for at least 24–48 hours' notice if you need to cancel or reschedule. You can cancel from
+              your confirmation email and reschedule from the link provided. Taking a spot from the waitlist does not
+              cancel an appointment you already have, so please cancel any earlier appointment yourself.
+            </p>
+          </div>
+          <div>
+            <p className="text-sm font-medium">No-Shows &amp; Late Cancellations</p>
+            <p className="text-sm text-muted-foreground">
+              If you cancel with less than 24 hours' notice or don't show up, a fee will be charged to the card on file.
+              This applies to appointments obtained from the waitlist as well, and it ensures waitlisted clients have a
+              fair chance to take the spot.
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <div className="rounded-lg border border-primary/40 bg-primary/5 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-primary">Peak season</p>
+                <p className="text-3xl font-black">${CANCELLATION_FEE.peak}</p>
+                <p className="text-sm text-muted-foreground">{PEAK_SEASON}</p>
+              </div>
+              <div className="rounded-lg border border-border bg-card p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Rest of the year</p>
+                <p className="text-3xl font-black">${CANCELLATION_FEE.standard}</p>
+                <p className="text-sm text-muted-foreground">April through November</p>
+              </div>
+            </div>
+            {!newFees && (
+              <p className="mt-3 text-sm italic text-muted-foreground">
+                The peak-season fee starts {FEE_CHANGE_LABEL}. Until then, the fee is ${CANCELLATION_FEE.standard}.
+              </p>
+            )}
+          </div>
           {[
-            [
-              "Cancellations & Reschedules",
-              "We kindly ask for at least 24–48 hours' notice if you need to cancel or reschedule. You can cancel from your confirmation email and reschedule from the link provided.",
-            ],
-            [
-              "No-Shows & Late Cancellations",
-              "If you cancel with less than 24 hours' notice or don't show up, a $50 fee will be charged to the card on file. This ensures waitlisted clients have a fair chance to take the spot.",
-            ],
             [
               "Refunds & Exchanges",
               "Because our services and products are customized for each skier, we don't offer refunds or exchanges. Please feel free to reach out if we need to find a fair and reasonable solution.",

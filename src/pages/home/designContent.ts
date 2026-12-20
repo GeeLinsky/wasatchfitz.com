@@ -1,6 +1,4 @@
 import { IMAGE_URLS, LINKS, TELEPHONE } from "@/utils/constants"
-import heroSrc from "@/assets/images/mountains-2.webp?w=1280&format=webp"
-import heroSrcSet from "@/assets/images/mountains-2.webp?w=640;960;1280;1920&format=webp&as=srcset"
 import productsBgSrc from "@/assets/images/mountains-1.webp?w=1280&format=webp"
 import productsBgSrcSet from "@/assets/images/mountains-1.webp?w=640;960;1280;1920&format=webp&as=srcset"
 
@@ -27,10 +25,28 @@ export function isWinterSeason(date: Date = new Date()) {
   return month >= 9 || month <= 2 || (month === 3 && date.getDate() === 1)
 }
 
+// Fees. The new amounts start on FEE_CHANGE_DATE, so the page switches by itself and the "until then" wording
+// disappears without anyone editing the site. Months are 0-based: January is 0.
+export const FEE_CHANGE_DATE = new Date(2027, 0, 1)
+export const CANCELLATION_FEE = { standard: 50, peak: 250 }
+export const AFTER_HOURS_FEE = { before: 50, after: 150 }
+export const PEAK_SEASON = "December through March"
+
+export function newFeesApply(date: Date = new Date()) {
+  return date >= FEE_CHANGE_DATE
+}
+
+export const FEE_CHANGE_LABEL = FEE_CHANGE_DATE.toLocaleDateString("en-US", {
+  month: "long",
+  day: "numeric",
+  year: "numeric",
+})
+
 export const NOTICE = {
   title: "Shop Hours Communication & Booking",
-  intro:
-    "Thanks so much for visiting the website — I'm glad you're here! There is some helpful information on this page. You don't have to read all of it carefully, but please pay close attention to areas that are relevant to your visit.",
+  intro: "Thanks so much for visiting the website. I'm glad you're here!",
+  introRules:
+    "Please read the appointment descriptions carefully before booking. Selecting the correct appointment type ensures adequate time is reserved for your fitting needs. If you are unsure which appointment to select, please contact me before scheduling. Appointments booked under the incorrect service type may need to be rescheduled.",
   communication: [
     { icon: "mail", text: "Email is the most reliable way to reach me and is always the first place I respond." },
     {
@@ -42,29 +58,39 @@ export const NOTICE = {
       text: "Phone calls are not answered directly, so email is the most effective way to reach me for most questions. I will try my best to call back voicemails as time permits. (Time is extremely limited for phone calls)",
     },
   ],
-  schedulingIntro:
-    "When scheduling, please read the appointment descriptions carefully so we choose the correct amount of time for the work being done. For example:",
+  schedulingIntro: "The appointment types at a glance. The full descriptions are under How It Works.",
   schedulingCards: [
+    {
+      title: "Full Fit Session",
+      time: "Multiple services",
+      body: "A new fitting, or any time you need more than one service.",
+    },
+    {
+      title: "Final Fit Session",
+      time: "Fitting in progress",
+      body: "Finishing a fitting you've already started this season.",
+    },
+    {
+      title: "Custom Fit Session",
+      time: "One primary service",
+      body: "Heat molding or another single service that requires you to be present.",
+    },
     {
       title: "Boot Work Drop-Off",
       time: "15 minutes",
       body: "Minor shell or liner work that does not require you to be present.",
     },
-    {
-      title: "Custom Appointment",
-      time: "Extended timeframe",
-      body: "Heat molding and services requiring you to be present.",
-    },
   ],
   availabilityBefore:
     "All scheduling availability is shown in the online booking calendar. If you don't see an opening, that means I'm fully booked — no hidden times, I promise 🙂. (Otherwise, see ",
-  availabilityLink: "overtime hours & waitlist details",
+  availabilityLink: "after-hours appointments & waitlist details",
   availabilityAfter: ")",
   availabilityParas: [
-    "A waitlist is available for last-minute emergency cancellations only. When an unexpected opening occurs on short notice, waitlist clients may be contacted. Otherwise, newly available appointments are booked directly through the online calendar.",
+    "You can join the waitlist directly through the online booking link, so there is no need to contact me for it. The waitlist is for last-minute emergency cancellations only. When an unexpected opening occurs on short notice, waitlist clients may be contacted. Otherwise, newly available appointments are booked directly through the online calendar.",
     "Appointments cancelled with proper notice are released to the online calendar and are available to anyone who books them. These openings are not individually monitored or held.",
+    "Please note that the booking link does not cancel appointments. If you take an appointment from the waitlist, it is up to you to cancel any appointment you already had so that time can go to someone else.",
   ],
-  hoursNote: "Times are for appointments and boot pickups. All fittings and work is still by appointment.",
+  hoursNote: "Times are for appointments and boot pickups. All fittings and work are still by appointment.",
   thanks: "Thank you so much — I truly appreciate you being here and look forward to working with you.",
 }
 
@@ -79,7 +105,7 @@ export const HOURS = [
 ]
 
 export const MISSION =
-  "At Wasatch Custom Fitz, I am dedicated to delivering a personalized, precision-driven bootfitting experience rooted in patience, inclusivity, and deep listening. Backed by apprenticeship, classroom learning, and 15 years of hands-on experience. Every customer is met with care and expertise as we work together to understand and alleviate pain points—creating solutions that bring comfort, confidence, and performance to every step on the mountain."
+  "At Wasatch Custom Fitz, I am dedicated to delivering a personalized, precision-driven bootfitting experience rooted in patience, inclusivity, and deep listening. I'm backed by apprenticeship, classroom learning, and 15 years of hands-on experience. Every customer is met with care and expertise as we work together to understand and alleviate pain points—creating solutions that bring comfort, confidence, and performance to every step on the mountain."
 
 export const HOW_INTRO =
   "The right fit changes everything. That's why I don't sell ski boots — I want the freedom to recommend what's truly right for you, without bias or sales pressure. My only goal is to get you skiing, running, or adventuring in comfort and confidence."
@@ -87,27 +113,51 @@ export const HOW_INTRO =
 export const STEPS = [
   {
     title: "Full Fit Session",
-    tag: "Where we start - the foundation",
-    body: "Think of it as the foundation: I'll evaluate your fit, take notes, and often begin custom work like footbeds during this first step. The second step is your Final Fit Session, where we refine, mold, and make sure your setup feels right before you're out the door.",
+    tag: "The foundation for a complete custom fit",
+    body: [
+      "This is where we start for a new boot fitting or when multiple fitting services are needed. Whether we're starting with footbeds, liner work, shell adjustments, or a combination of services, this session allows the time needed to evaluate your fit, take measurements, and begin custom work.",
+      "We'll schedule a Final Fit Session to complete the process, refine adjustments, and make sure everything feels right before you're out the door.",
+    ],
   },
   {
-    title: "Boot Work Drop-Off",
-    tag: "Need something quick?",
-    body: "A Boot Work Drop-Off lets you leave your boots with me for adjustments, and I'll have them ready in order of arrival — usually by the next day.",
+    title: "Final Fit Session",
+    tag: "Picking up where we left off",
+    body: [
+      "Your Final Fit Session is the next step in completing your current boot fitting. Whether we're finishing custom work, heat molding liners, or making final adjustments, this session gives us time to fine-tune everything and get your setup ready for the mountain.",
+      "This appointment is for customers with an active fitting already in progress during the current ski season.",
+    ],
   },
   {
     title: "Custom Fit Session",
-    tag: "When your needs fall somewhere in between",
-    body: "A Custom Fit Session gives us time together to handle liner molding, footbeds, or detailed adjustments on the spot. It's hands-on, collaborative, and built around you.",
+    tag: "For a single service that requires your presence",
+    body: [
+      "Need a liner heat mold, footbed adjustment, or another individual fitting service? A Custom Fit Session provides dedicated time together to complete a specific service or adjustment. This appointment is intended for one primary service, not multiple fitting projects.",
+      "If you need multiple services, such as custom footbeds and liner work, please schedule a Full Fit Session instead.",
+    ],
+  },
+  {
+    title: "Boot Work Drop-Off",
+    tag: "For stretches, grinds, and other boot adjustments",
+    body: [
+      "This appointment is for work that can be completed without you being present. Drop off your boots for shell stretches, grinds, volume foam additions, and other requested boot modifications. I'll work through drop-offs in order of arrival, and most are ready by the next day.",
+    ],
   },
 ]
+
+export const STEPS_NOTE =
+  "Not sure which appointment to choose? Please select the option that best describes the work you need. If you need multiple services, a Full Fit Session is the appropriate choice."
 
 export const SERVICES = [
   {
     name: "Boot Fit Analysis",
-    note: "New Boot Recommendation or Old Boot Refit",
+    note: "New Boot Recommendation or Existing Boot Refit",
     price: "$180",
-    bullets: ["In-depth foot assessment", "Biomechanics evaluation", "Personalized fit strategy"],
+    body: [
+      "A comprehensive assessment of your feet, biomechanics, and boot fit needs. Whether you're selecting a new boot, evaluating a recently purchased boot, or working to improve an existing setup, the goal is to develop a personalized fitting strategy.",
+      "Boot Fit Analysis may be scheduled as part of either a Full Fit or Custom Fit appointment.",
+      "If you're beginning the fitting process, particularly if custom footbeds are part of the plan, I recommend scheduling a Full Fit. This allows time for the initial assessment and footbed process, helping prepare for a potentially shorter final fitting appointment.",
+    ],
+    bullets: [],
   },
   {
     name: "Boot Modifications",
@@ -117,24 +167,40 @@ export const SERVICES = [
     bullets: ["Targeted pressure relief", "Custom shell modifications", "Professional precision work"],
   },
   {
-    name: "Liner Services",
+    name: "Liner & Shell Molding",
     note: "Heat Molding & Custom Fitting",
     price: "$85",
-    priceNote: "included with new liner purchase",
+    priceNote: "per service · included with a new liner purchase",
     bullets: ["Professional heat molding", "Custom fit optimization", "Comfort enhancement"],
   },
-  { name: "Shell Molding", note: "Custom Shell Modifications", price: "$85", priceNote: "per service", bullets: [] },
   {
-    name: "Hardware Services",
-    note: "Buckles, Straps & Systems",
-    price: "Various Pricing",
-    bullets: ["Buckle Replacements: $35-$75", "Booster Strap Install: $25", "Heating System Install: $25"],
+    name: "Footbeds",
+    note: "Basic Custom Footbeds",
+    price: "$250",
+    body: ["Custom footbeds for arch support and alignment, typically started during a Full Fit Session."],
+    bullets: [],
   },
   {
-    name: "Volume Reduction",
-    note: "Foam Padding Solutions",
-    price: "$20-$100",
-    priceNote: "based on complexity",
+    name: "Boot Sole Modifications",
+    note: "Sole Replacement, Routing & Planing",
+    price: "$180–$250",
+    priceNote: "depends on the modification and work required",
+    body: ["Specialized boot sole work, including replacement sole installation, precision routing, and planing."],
+    bullets: [
+      "Replacement sole installation on compatible boots",
+      "Sole resurfacing and flattening for proper lifter installation",
+      "Precision planing for select canting applications",
+    ],
+  },
+  {
+    name: "General Shop Labor",
+    note: "Miscellaneous Repairs, Adjustments & Installations",
+    price: "$90",
+    priceNote: "per hour",
+    body: [
+      "For specialized work and miscellaneous modifications like volume foam, volume reduction, repairs, and installations not covered under the individual services listed.",
+      "Labor is billed according to the time and work required. Pricing for specialized or more involved projects will be discussed before work begins.",
+    ],
     bullets: [],
   },
 ]
@@ -239,7 +305,12 @@ export const REVIEWS = {
 
 export const PHOTOS = {
   // Responsive versions so phones download a smaller photo
-  hero: { src: heroSrc, srcSet: heroSrcSet },
+  // The hero lives in public/hero with fixed names so index.html can preload it. Keep the two lists in step.
+  hero: {
+    src: "/hero/hero-1280.webp",
+    srcSet:
+      "/hero/hero-640.webp 640w, /hero/hero-960.webp 960w, /hero/hero-1280.webp 1280w, /hero/hero-1920.webp 1920w",
+  },
   productsBg: { src: productsBgSrc, srcSet: productsBgSrcSet },
   banner: IMAGE_URLS.WASATCH_BANNER_LOGO,
 }
