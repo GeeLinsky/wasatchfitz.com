@@ -8,16 +8,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import {
-  AFTER_HOURS_FEE,
-  BUSINESS,
-  CANCELLATION_FEE,
-  FEE_CHANGE_LABEL,
-  HOURS,
-  NOTICE,
-  PEAK_SEASON,
-  newFeesApply,
-} from "./designContent"
+import { BUSINESS, CANCELLATION_FEE, FEE_CHANGE_LABEL, HOURS, NOTICE, PEAK_SEASON, newFeesApply } from "./designContent"
 
 const ICONS = { mail: Mail, message: MessageSquare, phone: Phone }
 
@@ -158,62 +149,47 @@ export function Notice({ onOpenAfterHours }: { onOpenAfterHours: () => void }) {
 }
 
 export function AfterHoursDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const newFees = newFeesApply()
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[80vh] max-w-2xl overflow-y-auto" onCloseAutoFocus={e => e.preventDefault()}>
         <DialogHeader>
           <DialogTitle className="text-xl">After-Hours Appointments &amp; Waitlist</DialogTitle>
-          <DialogDescription className="sr-only">
-            After-hours appointment fees and how the waitlist works.
-          </DialogDescription>
+          <DialogDescription className="sr-only">How after-hours appointments and the waitlist work.</DialogDescription>
         </DialogHeader>
         <div className="mt-4 space-y-6">
           <div>
             <h4 className="mb-3 text-lg font-semibold">Need to Get in Quicker or Different Time?</h4>
             <p className="leading-relaxed text-muted-foreground">
-              I know schedules can be tricky, so I offer a limited number of after-hours appointments. These carry an
-              after-hours fee of ${newFees ? AFTER_HOURS_FEE.after : AFTER_HOURS_FEE.before}, in addition to the regular
-              cost of your appointment. If you need a time outside my posted hours, just reach out and I'll do my best
-              to accommodate when I can. These are available by request and based on availability, which is very
-              limited.
+              I know schedules can be tricky, so I offer a limited number of after-hours appointments for an additional
+              after-hours fee. If you need a time outside my posted hours, just reach out and I'll do my best to
+              accommodate when I can. These are available by request and based on availability, which is very limited.
             </p>
-            {!newFees && (
-              <p className="mt-3 text-sm italic text-muted-foreground">
-                Starting {FEE_CHANGE_LABEL}, the after-hours fee will be ${AFTER_HOURS_FEE.after}.
-              </p>
-            )}
           </div>
           <div className="border-t pt-4">
             <h4 className="mb-3 text-lg font-semibold">Waitlist</h4>
-            <p className="mb-4 leading-relaxed text-muted-foreground">
-              I do keep a waitlist for true last-minute openings — usually when someone has to cancel within 24 hours
-              due to an emergency. These spots come up quickly, are often short notice, and rare.
+            <p className="mb-3 leading-relaxed text-muted-foreground">
+              Schedules fluctuate quite a bit during the winter, with holidays, changing weather, illness, and other
+              factors. The calendar changes often as people cancel and reschedule, so openings can appear at any time,
+              not only at the last minute or on the day of. If you don't see a time that works, please be patient, and
+              join the waitlist so you're notified when something opens up. I really do try to get people in sooner
+              whenever I can.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
-              You can join the waitlist directly through the online booking link. There is no need to contact me
-              separately.
-            </p>
-            <p className="mb-3 text-sm italic text-muted-foreground">
-              Please note that if someone cancels in advance (within the allowed cancellation window), those spots
-              usually get booked immediately through the system before I even see them, so the waitlist mainly applies
-              to same-day or last-minute openings.
+              You can join the waitlist directly through the online booking link, which collects everything needed for
+              you to book yourself when an opening comes up. Waitlisted clients are notified as appointments become
+              available. Openings are first come, first served, and must be booked directly through the online calendar.
+              I can't guarantee an opening, but the calendar changes often, so it's well worth being on the list.
             </p>
             <p className="mb-3 leading-relaxed text-muted-foreground">
-              <span className="font-semibold text-foreground">The booking link does not cancel appointments.</span> If
-              you take a spot from the waitlist, it is up to you to cancel any appointment you already had, so that time
-              can go to someone else.
-            </p>
-            <p className="mb-3 leading-relaxed text-muted-foreground">
-              Appointments taken from the waitlist are covered by the same cancellation and no-show policy as any other
-              appointment.
-            </p>
-            <p className="mb-2 text-sm italic text-muted-foreground">
-              Please keep in mind that last-minute openings are limited and not guaranteed, but I'll reach out if
-              something becomes available.
+              <span className="font-semibold text-foreground">
+                Booking through the waitlist does not cancel an existing appointment.
+              </span>{" "}
+              If you accept an earlier appointment, it is your responsibility to cancel any appointment you no longer
+              need, so that the opening becomes available to someone else.
             </p>
             <p className="text-sm italic text-muted-foreground">
-              Waitlist spots go to the first person who confirms they can make it.
+              Appointments taken from the waitlist are covered by the same cancellation and no-show policy as any other
+              appointment.
             </p>
           </div>
         </div>
@@ -246,17 +222,17 @@ export function PolicyDialog({ children, className }: { children: React.ReactNod
           <div>
             <p className="text-sm font-medium">Cancellations &amp; Reschedules</p>
             <p className="text-sm text-muted-foreground">
-              We kindly ask for at least 24–48 hours' notice if you need to cancel or reschedule. You can cancel from
-              your confirmation email and reschedule from the link provided. Taking a spot from the waitlist does not
-              cancel an appointment you already have, so please cancel any earlier appointment yourself.
+              We ask for at least 24 hours' notice if you need to cancel or reschedule. You can cancel from your
+              confirmation email and reschedule from the link provided. Taking a spot from the waitlist does not cancel
+              an appointment you already have, so please cancel any earlier appointment yourself.
             </p>
           </div>
           <div>
             <p className="text-sm font-medium">No-Shows &amp; Late Cancellations</p>
             <p className="text-sm text-muted-foreground">
-              If you cancel with less than 24 hours' notice or don't show up, a fee will be charged to the card on file.
-              This applies to appointments obtained from the waitlist as well, and it ensures waitlisted clients have a
-              fair chance to take the spot.
+              If you cancel with less than 24 hours' notice, or don't show up, a fee will be charged to the card on
+              file. 24 hours' notice usually gives me enough time to fill the spot. This applies to every appointment,
+              including those taken from the waitlist, so please cancel any appointment you no longer need.
             </p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-primary/40 bg-primary/5 p-4">

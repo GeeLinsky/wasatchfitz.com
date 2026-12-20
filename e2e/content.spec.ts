@@ -32,28 +32,31 @@ test("after January 1 the policy drops the until-then wording by itself", async 
   await expect(dialog.getByText(/Until then/)).toHaveCount(0)
 })
 
-test("the after-hours fee is $50 now and $150 from January 1", async ({ page }) => {
-  await page.clock.setFixedTime(BEFORE)
+test("the after-hours popup mentions a fee without a dollar amount, and no $150 fee appears", async ({ page }) => {
   await page.goto("/")
-  let dialog = await openAfterHours(page)
-  await expect(dialog.getByText(/after-hours fee of \$50/)).toBeVisible()
-  await expect(dialog.getByText(/Starting January 1, 2027, the after-hours fee will be \$150/)).toBeVisible()
-  await page.keyboard.press("Escape")
-
-  await page.clock.setFixedTime(AFTER)
-  await page.reload()
-  dialog = await openAfterHours(page)
-  await expect(dialog.getByText(/after-hours fee of \$150/)).toBeVisible()
-  await expect(dialog.getByText(/Starting January 1, 2027/)).toHaveCount(0)
+  const dialog = await openAfterHours(page)
+  await expect(dialog.getByText(/for an additional after-hours fee/)).toBeVisible()
+  await expect(dialog.getByText(/\$150/)).toHaveCount(0)
+  await expect(page.getByText(/\$150/)).toHaveCount(0)
 })
 
-test("the waitlist is joined through the booking link and the booking link does not cancel appointments", async ({
+test("the waitlist popup says the calendar changes often and the waitlist does not cancel appointments", async ({
   page,
 }) => {
   await page.goto("/")
   const dialog = await openAfterHours(page)
   await expect(dialog.getByText(/join the waitlist directly through the online booking link/)).toBeVisible()
-  await expect(dialog.getByText("The booking link does not cancel appointments.")).toBeVisible()
+  await expect(dialog.getByText(/calendar changes often/).first()).toBeVisible()
+  await expect(dialog.getByText("Booking through the waitlist does not cancel an existing appointment.")).toBeVisible()
+  await expect(dialog.getByText(/true last-minute openings/)).toHaveCount(0)
+})
+
+test("the policy asks for 24 hours' notice and charges the fee under 24 hours", async ({ page }) => {
+  await page.goto("/")
+  const dialog = await openPolicy(page)
+  await expect(dialog.getByText(/We ask for at least 24 hours' notice/)).toBeVisible()
+  await expect(dialog.getByText(/24–48/)).toHaveCount(0)
+  await expect(dialog.getByText(/less than 24 hours' notice, or don't show up/)).toBeVisible()
 })
 
 test("How It Works lists the four appointment types in order", async ({ page }) => {
@@ -77,6 +80,31 @@ test("services show the updated price list", async ({ page }) => {
   await expect(page.locator("#services").getByText("Hardware Services")).toHaveCount(0)
   await expect(page.locator("#services").getByText("Volume Reduction", { exact: true })).toHaveCount(0)
   await expect(page.locator("#services").getByText("$90")).toBeVisible()
+  await expect(page.locator("#services").getByText("Buckle replacements: $35–$75")).toBeVisible()
+  await expect(page.locator("#services").getByText("Booster strap install: $25")).toBeVisible()
+  await expect(page.locator("#services").getByText("Heating system install: $25")).toBeVisible()
+})
+
+test("Premium Name Brand Products comes between How It Works and Services & Pricing", async ({ page }) => {
+  await page.goto("/")
+  const tops = await page.evaluate(() => {
+    const top = (text: string) => {
+      const h = [...document.querySelectorAll("h2")].find(e => e.textContent?.includes(text))
+      return h ? h.getBoundingClientRect().top + window.scrollY : -1
+    }
+    return [top("How It Works"), top("Premium Name Brand Products"), top("Services & Pricing")]
+  })
+  expect(tops[0]).toBeGreaterThan(0)
+  expect(tops[1]).toBeGreaterThan(tops[0])
+  expect(tops[2]).toBeGreaterThan(tops[1])
+})
+
+test("the availability notice follows Mandy's wording", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: /Availability & Waitlist/ }).click()
+  await expect(page.getByText(/If you're hoping to get in sooner, you can join the waitlist/)).toBeVisible()
+  await expect(page.getByText(/does not automatically cancel an existing appointment/)).toBeVisible()
+  await expect(page.getByText(/may need to be rescheduled/)).toHaveCount(0)
 })
 
 test("the top notice asks people to read the appointment descriptions", async ({ page }) => {

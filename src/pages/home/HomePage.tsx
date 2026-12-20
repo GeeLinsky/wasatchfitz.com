@@ -475,6 +475,47 @@ export default function HomePage() {
               </ol>
             </section>
 
+            {/* Products */}
+            <section className="relative text-white">
+              <img
+                src={PHOTOS.productsBg.src}
+                srcSet={PHOTOS.productsBg.srcSet}
+                sizes="100vw"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black/65" />
+              <div className="relative mx-auto max-w-6xl px-6 py-16 md:py-24">
+                <h2 className="text-center text-4xl font-black tracking-tight md:text-6xl">{PRODUCTS.title}</h2>
+                <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {PRODUCTS.items.map((p, i) => (
+                    <m.div
+                      key={p.name}
+                      {...reveal(i * 0.1)}
+                      className="rounded-3xl border border-white/15 bg-white/10 p-6 text-center backdrop-blur-sm"
+                    >
+                      <img src={p.img} alt={p.alt} className="mb-5 h-52 w-full object-contain" />
+                      <h3 className="mb-2 text-lg font-bold">{p.name}</h3>
+                      <p className="text-sm leading-relaxed text-white/85">{p.body}</p>
+                    </m.div>
+                  ))}
+                </div>
+                <div className="mt-14 text-center">
+                  <p className="mb-5 text-white/90">{PRODUCTS.footer}</p>
+                  <a
+                    href={BUSINESS.bookHref}
+                    data-track="book_click"
+                    data-where="products"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${BTN} inline-block px-8 py-4 text-lg`}
+                  >
+                    {PRODUCTS.cta}
+                  </a>
+                </div>
+              </div>
+            </section>
+
             {/* Services */}
             <section id="services" className="border-y border-border bg-card px-6 py-16 md:py-24">
               <div className="mx-auto max-w-6xl">
@@ -519,47 +560,6 @@ export default function HomePage() {
                       </span>
                     ))}
                   </div>
-                </div>
-              </div>
-            </section>
-
-            {/* Products */}
-            <section className="relative text-white">
-              <img
-                src={PHOTOS.productsBg.src}
-                srcSet={PHOTOS.productsBg.srcSet}
-                sizes="100vw"
-                alt=""
-                className="absolute inset-0 h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-black/65" />
-              <div className="relative mx-auto max-w-6xl px-6 py-16 md:py-24">
-                <h2 className="text-center text-4xl font-black tracking-tight md:text-6xl">{PRODUCTS.title}</h2>
-                <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {PRODUCTS.items.map((p, i) => (
-                    <m.div
-                      key={p.name}
-                      {...reveal(i * 0.1)}
-                      className="rounded-3xl border border-white/15 bg-white/10 p-6 text-center backdrop-blur-sm"
-                    >
-                      <img src={p.img} alt={p.alt} className="mb-5 h-52 w-full object-contain" />
-                      <h3 className="mb-2 text-lg font-bold">{p.name}</h3>
-                      <p className="text-sm leading-relaxed text-white/85">{p.body}</p>
-                    </m.div>
-                  ))}
-                </div>
-                <div className="mt-14 text-center">
-                  <p className="mb-5 text-white/90">{PRODUCTS.footer}</p>
-                  <a
-                    href={BUSINESS.bookHref}
-                    data-track="book_click"
-                    data-where="products"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`${BTN} inline-block px-8 py-4 text-lg`}
-                  >
-                    {PRODUCTS.cta}
-                  </a>
                 </div>
               </div>
             </section>

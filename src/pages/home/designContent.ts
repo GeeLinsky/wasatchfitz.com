@@ -29,7 +29,6 @@ export function isWinterSeason(date: Date = new Date()) {
 // disappears without anyone editing the site. Months are 0-based: January is 0.
 export const FEE_CHANGE_DATE = new Date(2027, 0, 1)
 export const CANCELLATION_FEE = { standard: 50, peak: 250 }
-export const AFTER_HOURS_FEE = { before: 50, after: 150 }
 export const PEAK_SEASON = "December through March"
 
 export function newFeesApply(date: Date = new Date()) {
@@ -46,7 +45,7 @@ export const NOTICE = {
   title: "Shop Hours Communication & Booking",
   intro: "Thanks so much for visiting the website. I'm glad you're here!",
   introRules:
-    "Please read the appointment descriptions carefully before booking. Selecting the correct appointment type ensures adequate time is reserved for your fitting needs. If you are unsure which appointment to select, please contact me before scheduling. Appointments booked under the incorrect service type may need to be rescheduled.",
+    "Please read the appointment descriptions carefully before booking. Selecting the correct appointment type ensures adequate time is reserved for your fitting needs. If you are unsure which appointment to select, please contact me before scheduling.",
   communication: [
     { icon: "mail", text: "Email is the most reliable way to reach me and is always the first place I respond." },
     {
@@ -77,18 +76,18 @@ export const NOTICE = {
     },
     {
       title: "Boot Work Drop-Off",
-      time: "15 minutes",
+      time: "You don't need to be there",
       body: "Minor shell or liner work that does not require you to be present.",
     },
   ],
   availabilityBefore:
-    "All scheduling availability is shown in the online booking calendar. If you don't see an opening, that means I'm fully booked — no hidden times, I promise 🙂. (Otherwise, see ",
+    "All scheduling availability is shown in the online booking calendar. If you don't see an opening, that means I'm fully booked — no hidden times, I promise 🙂 (For after-hours appointments and more waitlist details, see ",
   availabilityLink: "after-hours appointments & waitlist details",
-  availabilityAfter: ")",
+  availabilityAfter: ".)",
   availabilityParas: [
-    "You can join the waitlist directly through the online booking link, so there is no need to contact me for it. The waitlist is for last-minute emergency cancellations only. When an unexpected opening occurs on short notice, waitlist clients may be contacted. Otherwise, newly available appointments are booked directly through the online calendar.",
-    "Appointments cancelled with proper notice are released to the online calendar and are available to anyone who books them. These openings are not individually monitored or held.",
-    "Please note that the booking link does not cancel appointments. If you take an appointment from the waitlist, it is up to you to cancel any appointment you already had so that time can go to someone else.",
+    "If you're hoping to get in sooner, you can join the waitlist directly through the online booking link. Waitlisted clients are notified as appointments become available due to cancellations or schedule changes. Availability is first come, first served, and appointments must be booked directly through the online calendar, so if a time works for your schedule, be sure to grab it!",
+    "Appointments cancelled with the required notice are released to the online calendar and are available for anyone to book.",
+    "Please note that booking an appointment through the waitlist does not automatically cancel an existing appointment. If you accept an earlier appointment, it is your responsibility to cancel any appointment you no longer need so that the opening becomes available to someone else.",
   ],
   hoursNote: "Times are for appointments and boot pickups. All fittings and work are still by appointment.",
   thanks: "Thank you so much — I truly appreciate you being here and look forward to working with you.",
@@ -175,9 +174,13 @@ export const SERVICES = [
   },
   {
     name: "Footbeds",
-    note: "Basic Custom Footbeds",
+    note: "Custom-Molded Footbeds",
     price: "$250",
-    body: ["Custom footbeds for arch support and alignment, typically started during a Full Fit Session."],
+    body: [
+      "Custom-molded footbeds designed to provide individualized arch support, improve foot alignment, and create a more stable foundation.",
+      "Footbeds are typically initiated during a Full Fit Session, but may also be required as part of a Custom Fit appointment, depending on the appointment needs.",
+      "Interested in custom footbeds for running, biking, or other activities? Please reach out for service details and pricing.",
+    ],
     bullets: [],
   },
   {
@@ -201,7 +204,7 @@ export const SERVICES = [
       "For specialized work and miscellaneous modifications like volume foam, volume reduction, repairs, and installations not covered under the individual services listed.",
       "Labor is billed according to the time and work required. Pricing for specialized or more involved projects will be discussed before work begins.",
     ],
-    bullets: [],
+    bullets: ["Buckle replacements: $35–$75", "Booster strap install: $25", "Heating system install: $25"],
   },
 ]
 
