@@ -32,12 +32,25 @@ test("after January 1 the policy drops the until-then wording by itself", async 
   await expect(dialog.getByText(/Until then/)).toHaveCount(0)
 })
 
-test("the after-hours popup mentions a fee without a dollar amount, and no $150 fee appears", async ({ page }) => {
+test("the after-hours popup shows the $120 fee", async ({ page }) => {
   await page.goto("/")
   const dialog = await openAfterHours(page)
-  await expect(dialog.getByText(/for an additional after-hours fee/)).toBeVisible()
-  await expect(dialog.getByText(/\$150/)).toHaveCount(0)
+  await expect(dialog.getByText(/for an additional \$120 after-hours fee/)).toBeVisible()
   await expect(page.getByText(/\$150/)).toHaveCount(0)
+})
+
+test("the policy gives the peak dates and says the appointment date decides the fee", async ({ page }) => {
+  await page.goto("/")
+  const dialog = await openPolicy(page)
+  await expect(dialog.getByText("December 1 through March 31", { exact: true })).toBeVisible()
+  await expect(dialog.getByText("April 1 through November 30", { exact: true })).toBeVisible()
+  await expect(dialog.getByText(/based on the date of your appointment, not the date you booked it/)).toBeVisible()
+})
+
+test("Custom Fit and footbeds use the latest wording", async ({ page }) => {
+  await page.goto("/")
+  await expect(page.locator("#how").getByText(/Need a custom liner, a heat mold, a custom footbed/)).toBeVisible()
+  await expect(page.locator("#services").getByText("Sidas Custom-Molded Footbeds")).toBeVisible()
 })
 
 test("the waitlist popup says the calendar changes often and the waitlist does not cancel appointments", async ({

@@ -8,7 +8,16 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { BUSINESS, CANCELLATION_FEE, FEE_CHANGE_LABEL, HOURS, NOTICE, PEAK_SEASON, newFeesApply } from "./designContent"
+import {
+  AFTER_HOURS_FEE,
+  BUSINESS,
+  CANCELLATION_FEE,
+  FEE_CHANGE_LABEL,
+  HOURS,
+  NOTICE,
+  PEAK_SEASON,
+  newFeesApply,
+} from "./designContent"
 
 const ICONS = { mail: Mail, message: MessageSquare, phone: Phone }
 
@@ -161,8 +170,9 @@ export function AfterHoursDialog({ open, onOpenChange }: { open: boolean; onOpen
             <h4 className="mb-3 text-lg font-semibold">Need to Get in Quicker or Different Time?</h4>
             <p className="leading-relaxed text-muted-foreground">
               I know schedules can be tricky, so I offer a limited number of after-hours appointments for an additional
-              after-hours fee. If you need a time outside my posted hours, just reach out and I'll do my best to
-              accommodate when I can. These are available by request and based on availability, which is very limited.
+              ${AFTER_HOURS_FEE} after-hours fee. If you need a time outside my posted hours, just reach out and I'll do
+              my best to accommodate when I can. These are available by request and based on availability, which is very
+              limited.
             </p>
           </div>
           <div className="border-t pt-4">
@@ -232,7 +242,8 @@ export function PolicyDialog({ children, className }: { children: React.ReactNod
             <p className="text-sm text-muted-foreground">
               If you cancel with less than 24 hours' notice, or don't show up, a fee will be charged to the card on
               file. 24 hours' notice usually gives me enough time to fill the spot. This applies to every appointment,
-              including those taken from the waitlist, so please cancel any appointment you no longer need.
+              including those taken from the waitlist, so please cancel any appointment you no longer need. The fee is
+              based on the date of your appointment, not the date you booked it.
             </p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <div className="rounded-lg border border-primary/40 bg-primary/5 p-4">
@@ -243,7 +254,7 @@ export function PolicyDialog({ children, className }: { children: React.ReactNod
               <div className="rounded-lg border border-border bg-card p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Rest of the year</p>
                 <p className="text-3xl font-black">${CANCELLATION_FEE.standard}</p>
-                <p className="text-sm text-muted-foreground">April through November</p>
+                <p className="text-sm text-muted-foreground">April 1 through November 30</p>
               </div>
             </div>
             {!newFees && (

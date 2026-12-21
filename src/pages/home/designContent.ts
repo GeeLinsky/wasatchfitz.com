@@ -29,7 +29,8 @@ export function isWinterSeason(date: Date = new Date()) {
 // disappears without anyone editing the site. Months are 0-based: January is 0.
 export const FEE_CHANGE_DATE = new Date(2027, 0, 1)
 export const CANCELLATION_FEE = { standard: 50, peak: 250 }
-export const PEAK_SEASON = "December through March"
+export const PEAK_SEASON = "December 1 through March 31"
+export const AFTER_HOURS_FEE = 120
 
 export function newFeesApply(date: Date = new Date()) {
   return date >= FEE_CHANGE_DATE
@@ -130,7 +131,7 @@ export const STEPS = [
     title: "Custom Fit Session",
     tag: "For a single service that requires your presence",
     body: [
-      "Need a liner heat mold, footbed adjustment, or another individual fitting service? A Custom Fit Session provides dedicated time together to complete a specific service or adjustment. This appointment is intended for one primary service, not multiple fitting projects.",
+      "Need a custom liner, a heat mold, a custom footbed, or another individual fitting service? A Custom Fit Session provides dedicated time together to complete a specific service or adjustment. This appointment is intended for one primary service, not multiple fitting projects.",
       "If you need multiple services, such as custom footbeds and liner work, please schedule a Full Fit Session instead.",
     ],
   },
@@ -174,7 +175,7 @@ export const SERVICES = [
   },
   {
     name: "Footbeds",
-    note: "Custom-Molded Footbeds",
+    note: "Sidas Custom-Molded Footbeds",
     price: "$250",
     body: [
       "Custom-molded footbeds designed to provide individualized arch support, improve foot alignment, and create a more stable foundation.",
