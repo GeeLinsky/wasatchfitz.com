@@ -1,4 +1,4 @@
-# Alpenglow
+# wasatchfitz.com
 
 The Wasatch Custom Fitz website: a React + Vite + TypeScript single-page app styled with Tailwind CSS v4 and shadcn/ui, with animation from Motion. Hosted on AWS Amplify.
 
